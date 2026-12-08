@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أهمية التخطيط ورسم هيكل الموقع قبل البرمجة</title>
+    <style>
+        /* تنسيق الصفحة بالكامل */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f1f5f9;
+            color: #1e293b;
+            line-height: 1.8;
+            margin: 0;
+            padding: 20px;
+            direction: rtl;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* الحاوية الرئيسية للبحث */
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            padding: 32px;
+            border-radius: 14px;
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+        }
+
+        /* العنوان الرئيسي */
+        h1 {
+            color: #1e3a8a;
+            text-align: center;
+            font-size: 28px;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 16px;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        /* بطاقة بيانات الطالبة */
+        .student-info {
+            background-color: #f8fafc;
+            border-right: 4px solid #2563eb;
+            padding: 12px 18px;
+            border-radius: 8px;
+            margin-bottom: 22px;
+        }
+
+        .student-info p {
+            margin: 4px 0;
+            font-weight: 600;
+        }
+
+        /* أزرار التفاعل ورسالة الترحيب */
+        .actions {
+            text-align: center;
+            margin: 20px 0 28px;
+        }
+
+        button {
+            background-color: #2563eb;
+            color: #ffffff;
+            border: none;
+            padding: 10px 20px;
+            font-size: 15px;
+            font-family: inherit;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 5px;
+            transition: background-color 0.2s ease, transform 0.15s ease;
+        }
+
+        button:hover {
+            background-color: #1d4ed8;
+            transform: translateY(-1px);
+        }
+
+        #welcome-box {
+            display: none;
+            background-color: #ecfdf5;
+            color: #065f46;
+            border: 1px solid #a7f3d0;
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-top: 12px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        /* العناوين الفرعية */
+        h2 {
+            color: #1d4ed8;
+            font-size: 22px;
+            margin-top: 28px;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #f1f5f9;
+            padding-bottom: 6px;
+        }
+
+        h3 {
+            color: #0f172a;
+            font-size: 18px;
+            margin-top: 20px;
+            margin-bottom: 8px;
+        }
+
+        /* الفقرات والقوائم */
+        p, li {
+            font-size: 16.5px;
+        }
+
+        ul {
+            padding-right: 22px;
+        }
+
+        li {
+            margin-bottom: 6px;
+        }
+
+        /* تنسيق الصورة */
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 18px auto;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        /* تنسيق الجدول */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 16px;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 12px 14px;
+            text-align: right;
+        }
+
+        th {
+            background-color: #1e3a8a;
+            color: #ffffff;
+            font-weight: bold;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        /* تنسيق الروابط */
+        a {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        /* الوضع الليلي (تفاعل إضافي) */
+        body.dark-mode {
+            background-color: #0f172a;
+            color: #e2e8f0;
+        }
+
+        body.dark-mode .container {
+            background-color: #1e293b;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+        }
+
+        body.dark-mode h1,
+        body.dark-mode h2 {
+            color: #60a5fa;
+            border-color: #334155;
+        }
+
+        body.dark-mode h3 {
+            color: #f1f5f9;
+        }
+
+        body.dark-mode .student-info {
+            background-color: #0f172a;
+            border-right-color: #60a5fa;
+        }
+
+        body.dark-mode tr:nth-child(even) {
+            background-color: #172033;
+        }
+
+        body.dark-mode th,
+        body.dark-mode td {
+            border-color: #334155;
+        }
+
+        body.dark-mode a {
+            color: #93c5fd;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>أهمية التخطيط ورسم هيكل الموقع قبل البرمجة</h1>
+
+        <div class="student-info">
+            <p>الاسم: مريم وائل محمد إمبابى</p>
+            <p>الكود الجامعي: 2500400</p>
+        </div>
+
+        <div class="actions">
+            <button type="button" onclick="showWelcomeMessage()">رسالة ترحيب</button>
+            <button type="button" onclick="toggleBackgroundTheme()">تغيير لون الخلفية</button>
+            <div id="welcome-box"></div>
+        </div>
+
+        <h2>المقدمة</h2>
+
+        <p>
+            التخطيط ورسم هيكل الموقع من الخطوات المهمة قبل البرمجة،
+            لأنه يساعد على تنظيم الموقع وتحديد الصفحات والأقسام.
+        </p>
+
+        <h2>عرض الموضوع</h2>
+
+        <h3>أهمية التخطيط</h3>
+
+        <p>
+            يساعد التخطيط على توفير الوقت والجهد وتقليل الأخطاء،
+            كما يجعل الموقع منظمًا وسهل الاستخدام.
+        </p>
+
+        <h3>خطوات التخطيط</h3>
+
+        <ul>
+            <li>تحديد هدف الموقع.</li>
+            <li>تحديد صفحات الموقع.</li>
+            <li>ترتيب المعلومات.</li>
+            <li>رسم شكل الموقع.</li>
+            <li>البدء في البرمجة.</li>
+        </ul>
+
+   <h3>صورة عن هيكل الموقع</h3>
+<img src="image.jpg" width="300" alt="هيكل الموقع الإلكتروني">
+<h3>جدول مراحل إنشاء الموقع</h3>
+     
+            <tr>
+                <th>المرحلة</th>
+                <th>الوظيفة</th>
+            </tr>
+            <tr>
+                <td>التخطيط</td>
+                <td>تحديد فكرة الموقع</td>
+            </tr>
+            <tr>
+                <td>التصميم</td>
+                <td>تحديد شكل الموقع</td>
+            </tr>
+            <tr>
+                <td>البرمجة</td>
+                <td>كتابة الأكواد</td>
+            </tr>
+        </table>
+
+        <h2>الخاتمة</h2>
+
+        <p>
+            التخطيط الجيد يساعد على إنشاء موقع إلكتروني منظم
+            وسهل الاستخدام، لذلك يجب التخطيط قبل البدء في البرمجة.
+        </p>
+
+        <h2>المراجع</h2>
+
+        <ul>
+            <li>
+                <a href="https://www.w3schools.com/html/" target="_blank">
+                    موقع W3Schools
+                </a>
+            </li>
+            <li>
+                <a href="https://developer.mozilla.org/" target="_blank">
+                    موقع MDN
+                </a>
+            </li>
+        </ul>
+
+    </div>
+
+    <script>
+        function showWelcomeMessage() {
+            const box = document.getElementById("welcome-box");
+            box.textContent = "أهلاً بكِ في صفحتي البحثية حول أهمية التخطيط ورسم هيكل الموقع قبل البرمجة!";
+            box.style.display = "block";
+            alert("أهلاً بكِ في صفحتي البحثية!");
+        }
+
+        function toggleBackgroundTheme() {
+            document.body.classList.toggle("dark-mode");
+        }
+    </script>
+
+</body>
+</html>
